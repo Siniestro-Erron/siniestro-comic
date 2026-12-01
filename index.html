@@ -1,0 +1,350 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SINIESTRO — Sitio Oficial y Lector Web</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="resplandor-superior" aria-hidden="true"></div>
+
+  <header class="encabezado">
+    <div class="contenedor encabezado-interno">
+      <a href="#inicio" class="marca">
+        <span class="barra-roja" aria-hidden="true"></span>
+        <span class="marca-titulo">SINIESTRO</span>
+      </a>
+
+      <nav class="navegacion" aria-label="Navegación principal">
+        <a href="#capitulos">Capítulos</a>
+        <a href="#sobre-la-obra">Sobre la obra</a>
+      </nav>
+
+      <button type="button" id="btn-header-leer" class="btn-header" data-cap="1">
+        Leer Código 01
+      </button>
+    </div>
+  </header>
+
+  <main id="inicio">
+    <!-- PORTADA PRINCIPAL / HERO -->
+    <section class="hero contenedor">
+      <div class="hero-contenido">
+        <div class="pildora-estado">
+          <span class="punto-naranja" aria-hidden="true"></span>
+          <span>COMIC ORIGINAL · 3 CAPÍTULOS DISPONIBLES</span>
+        </div>
+
+        <h1 class="hero-titulo">SINIESTRO</h1>
+        <p class="hero-autor">Guión e ilustración: JRojas (@firenin_draw)</p>
+
+        <p class="hero-sinopsis">
+          En un mundo donde las corporaciones se encuentran en guerra <strong>Erron Black</strong> 
+          conocido por todo el mundo como: <strong>Siniestro</strong>, es el líder de la famosa Corporación X.
+          Un día, recibe un mensaje de su hermano, a quién no había visto desde hace muchos años, en el que
+          le pidió que rescatase a su último gran invento de manos enemigas. Ese invento es una androide 
+          llamada: <strong>Sasha Black</strong>. Ahora Erron tiene una nueva misión: Proteger a su recién conocida 
+          sobrina de todo.
+        </p>
+
+        <div class="hero-acciones">
+          <button type="button" class="btn-primario" data-cap="1">
+            Leer desde el Código 01 →
+          </button>
+          <a href="#capitulos" class="btn-fantasma">Elegir capítulo</a>
+        </div>
+
+        <dl class="ficha-tecnica">
+          <div>
+            <dt>Género:</dt>
+            <dd>Acción / Misterio</dd>
+          </div>
+          <div>
+            <dt>Formato:</dt>
+            <dd>Lectura Online (Móvil y PC)</dd>
+          </div>
+          <div>
+            <dt>Estado:</dt>
+            <dd>En emisión</dd>
+          </div>
+        </dl>
+
+        <!-- ILUSTRACIÓN ACOPLADA AL ESPACIO INFERIOR IZQUIERDO -->
+        <div class="hero-ilustracion-extra">
+          <img
+            src="Erron.png"
+            alt="Erron frente a frente con las katanas cruzadas y cadenas"
+            loading="lazy"
+          />
+        </div>
+      </div>
+
+      <!-- COLUMNA LATERAL DERECHA -->
+      <div class="hero-lateral">
+        <aside class="tarjeta-edicion" aria-label="Edición web de Siniestro">
+          <div class="edicion-superior">
+            <span class="edicion-marca">SINIESTRO</span>
+            <span class="edicion-etiqueta">EDICIÓN WEB</span>
+          </div>
+
+          <div class="edicion-ilustracion">
+            <img
+              id="img-hero-destacada"
+              src=""
+              alt="Ilustración destacada de Siniestro"
+            />
+            <div class="edicion-degradado" aria-hidden="true"></div>
+          </div>
+
+          <div class="edicion-pie">
+            <span class="edicion-subtitulo">HISTORIA PRINCIPAL</span>
+            <p>3 capítulos listos para leer gratis desde tu navegador.</p>
+          </div>
+        </aside>
+
+        <div class="tarjeta-instagram" aria-label="Redes sociales de Siniestro">
+          <span class="codigo-etiqueta">NOVEDADES</span>
+          <h3>Instagram</h3>
+          <p>
+            Sígueme en mi Instagram para estar más al tanto de las novedades, adelantos y próximos códigos.
+            También si deseas ver más de mis ilustraciones.
+          </p>
+          <a
+            href="https://www.instagram.com/firenin_draw/"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="btn-instagram"
+          >
+            Ir a Instagram →
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- SELECCIÓN DE CAPÍTULOS -->
+    <section id="capitulos" class="seccion-capitulos contenedor">
+      <div class="cabecera-seccion">
+        <div>
+          <span class="eyebrow">LECTURA ONLINE</span>
+          <h2>SELECCIONA UN CAPÍTULO</h2>
+        </div>
+        <p class="cabecera-ayuda">
+          Elige por dónde empezar. Selecciona la imagen de la portada del código que desees leer.
+        </p>
+      </div>
+
+      <div class="grid-portadas">
+        <!-- CÓDIGO 01 -->
+        <article class="tarjeta-codigo" data-cap="1">
+          <div class="portada-marco">
+            <img id="img-portada-1" src="" alt="Portada Código 01: Rescate" loading="lazy" />
+          </div>
+          <div class="tarjeta-cuerpo">
+            <span class="codigo-etiqueta">CÓDIGO 01</span>
+            <h3>Rescate</h3>
+            <p id="meta-cap-1" class="meta-paginas">Portada + 42 páginas</p>
+            <button type="button" class="btn-leer" data-cap="1">Leer Código 01 →</button>
+          </div>
+        </article>
+
+        <!-- CÓDIGO 02 -->
+        <article class="tarjeta-codigo" data-cap="2">
+          <div class="portada-marco">
+            <img id="img-portada-2" src="" alt="Portada Código 02" loading="lazy" />
+          </div>
+          <div class="tarjeta-cuerpo">
+            <span class="codigo-etiqueta">CÓDIGO 02</span>
+            <h3 id="titulo-cap-2">Está increíble, no</h3>
+            <p id="meta-cap-2" class="meta-paginas">Portada + 29 páginas</p>
+            <button type="button" class="btn-leer" data-cap="2">Leer Código 02 →</button>
+          </div>
+        </article>
+
+        <!-- CÓDIGO 03 -->
+        <article class="tarjeta-codigo" data-cap="3">
+          <div class="portada-marco">
+            <img id="img-portada-3" src="" alt="Portada Código 03" loading="lazy" />
+          </div>
+          <div class="tarjeta-cuerpo">
+            <span class="codigo-etiqueta">CÓDIGO 03</span>
+            <h3 id="titulo-cap-3">Contraseña</h3>
+            <p id="meta-cap-3" class="meta-paginas">Portada + 108 páginas</p>
+            <button type="button" class="btn-leer" data-cap="3">Leer Código 03 →</button>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- LECTOR DE PÁGINAS -->
+    <section id="lector" class="lector contenedor oculto" aria-live="polite">
+      <div class="lector-barra">
+        <div>
+          <span id="lector-codigo" class="codigo-etiqueta">CÓDIGO 01</span>
+          <h2 id="lector-titulo">Rescate</h2>
+        </div>
+        <div class="lector-controles">
+          <select id="selector-rapido" aria-label="Cambiar de capítulo">
+            <option value="1">Código 01 — Rescate</option>
+            <option value="2">Código 02 — Está increíble, no</option>
+            <option value="3">Código 03 — Contraseña</option>
+          </select>
+          <button type="button" id="btn-cerrar-lector" class="btn-fantasma">
+            ← Volver a capítulos
+          </button>
+        </div>
+      </div>
+
+      <div id="lector-paginas" class="lector-paginas"></div>
+
+      <div class="lector-pie">
+        <button type="button" id="btn-volver-arriba" class="btn-primario">
+          ↑ Volver arriba
+        </button>
+      </div>
+    </section>
+
+    <!-- SOBRE LA OBRA -->
+    <section id="sobre-la-obra" class="seccion-obra contenedor">
+      <div class="caja-obra">
+        <span class="eyebrow">SOBRE LA OBRA</span>
+        <h2>SINIESTRO</h2>
+        <p>
+          Proyecto original de manga creado por <strong>Jeander Rojas (@firenin_draw)</strong>.
+          Diseñado para leerse de forma directa y fluida tanto en computadora como en teléfono,
+          con cada código dividido en su propia carpeta y su portada integrada como apertura del capítulo.
+        </p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="pie">
+    <div class="contenedor pie-interno">
+      <p>SINIESTRO — Guión e ilustración: JRojas</p>
+      <span>Edición Web · GitHub Pages</span>
+    </div>
+  </footer>
+
+  <script>
+    const capitulosConfig = {
+      1: {
+        codigo: "CÓDIGO 01",
+        titulo: "Rescate",
+        carpeta: "CODIGO01",
+        portada: "CODIGO_01 _RESCATE.jpg",
+        extension: "jpg",
+        totalPaginas: 42
+      },
+      2: {
+        codigo: "CÓDIGO 02",
+        titulo: "Está increíble, no",
+        carpeta: "CODIGO02",
+        portada: "CODIGO_02_ESTÁ_INCREÍBLE,NO.jpg",
+        extension: "jpg",
+        totalPaginas: 29
+      },
+      3: {
+        codigo: "CÓDIGO 03",
+        titulo: "Contraseña",
+        carpeta: "CODIGO03",
+        portada: "CODIGO_03_CONTRASEÑA.jpg",
+        extension: "png",
+        totalPaginas: 108
+      }
+    };
+
+    const seccionCapitulos = document.getElementById("capitulos");
+    const lector = document.getElementById("lector");
+    const lectorCodigo = document.getElementById("lector-codigo");
+    const lectorTitulo = document.getElementById("lector-titulo");
+    const lectorPaginas = document.getElementById("lector-paginas");
+    const selectorRapido = document.getElementById("selector-rapido");
+    const btnCerrarLector = document.getElementById("btn-cerrar-lector");
+    const btnVolverArriba = document.getElementById("btn-volver-arriba");
+    const imgHeroDestacada = document.getElementById("img-hero-destacada");
+
+    function cargarPortadasYDatos() {
+      if (imgHeroDestacada && capitulosConfig[1]?.portada) {
+        imgHeroDestacada.src = `${capitulosConfig[1].carpeta}/${capitulosConfig[1].portada}`;
+      }
+
+      for (const num of [1, 2, 3]) {
+        const cap = capitulosConfig[num];
+        const imgPortada = document.getElementById(`img-portada-${num}`);
+        const metaCap = document.getElementById(`meta-cap-${num}`);
+
+        if (imgPortada && cap.portada) {
+          imgPortada.src = `${cap.carpeta}/${cap.portada}`;
+        }
+
+        if (metaCap) {
+          metaCap.textContent =
+            cap.totalPaginas > 0
+              ? `Portada + ${cap.totalPaginas} páginas`
+              : "Portada lista";
+        }
+      }
+    }
+
+    function formatearNumero(num) {
+      return String(num).padStart(2, "0");
+    }
+
+    function abrirCapitulo(numCap) {
+      const cap = capitulosConfig[numCap];
+      if (!cap) return;
+
+      lectorCodigo.textContent = cap.codigo;
+      lectorTitulo.textContent = cap.titulo;
+      selectorRapido.value = String(numCap);
+      lectorPaginas.innerHTML = "";
+
+      if (cap.portada) {
+        const imgPortadaPagina = document.createElement("img");
+        imgPortadaPagina.src = `${cap.carpeta}/${cap.portada}`;
+        imgPortadaPagina.alt = `${cap.codigo} - Portada`;
+        lectorPaginas.appendChild(imgPortadaPagina);
+      }
+
+      for (let i = 1; i <= cap.totalPaginas; i++) {
+        const img = document.createElement("img");
+        img.src = `${cap.carpeta}/${formatearNumero(i)}.${cap.extension}`;
+        img.alt = `${cap.codigo} - Página ${i}`;
+        img.loading = "lazy";
+        lectorPaginas.appendChild(img);
+      }
+
+      seccionCapitulos.classList.add("oculto");
+      lector.classList.remove("oculto");
+      lector.scrollIntoView({ behavior: "smooth", block: "start" });
+    }
+
+    function volverACapitulos() {
+      lector.classList.add("oculto");
+      seccionCapitulos.classList.remove("oculto");
+      lectorPaginas.innerHTML = "";
+      seccionCapitulos.scrollIntoView({ behavior: "smooth", block: "start" });
+    }
+
+    cargarPortadasYDatos();
+
+    document.querySelectorAll("[data-cap]").forEach((el) => {
+      el.addEventListener("click", (e) => {
+        if (e.target.tagName === "SELECT") return;
+        const num = e.currentTarget.getAttribute("data-cap");
+        abrirCapitulo(num);
+      });
+    });
+
+    selectorRapido.addEventListener("change", (e) => {
+      abrirCapitulo(e.target.value);
+    });
+
+    btnCerrarLector.addEventListener("click", volverACapitulos);
+
+    btnVolverArriba.addEventListener("click", () => {
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    });
+  </script>
+</body>
+</html>
