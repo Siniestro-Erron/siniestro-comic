@@ -5,6 +5,62 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>SINIESTRO — Sitio Oficial y Lector Web</title>
   <link rel="stylesheet" href="styles.css" />
+  <style>
+    /* Ajuste de ancho para que los textos llenen mejor sus espacios */
+    .hero-contenido .hero-autor,
+    .hero-contenido .hero-sinopsis {
+      max-width: 100%;
+      width: 100%;
+    }
+
+    .caja-obra {
+      max-width: 100%;
+      width: 100%;
+    }
+
+    .caja-obra p {
+      max-width: 100%;
+    }
+
+    /* Barra y aviso de carga en vivo del capítulo */
+    .carga-capitulo-box {
+      margin: 0 auto 20px auto;
+      max-width: 720px;
+      padding: 12px 16px;
+      background-color: #16181d;
+      border: 1px solid #2b2f3a;
+      border-radius: 8px;
+      color: #e6e8ee;
+      font-size: 0.92rem;
+    }
+
+    .carga-capitulo-texto {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 8px;
+    }
+
+    .carga-barra-fondo {
+      width: 100%;
+      height: 8px;
+      background-color: #252932;
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .carga-barra-relleno {
+      width: 0%;
+      height: 100%;
+      background-color: #e53935;
+      transition: width 0.2s ease;
+    }
+
+    .carga-capitulo-box.listo .carga-barra-relleno {
+      background-color: #2e7d32;
+    }
+  </style>
 </head>
 <body>
   <div class="resplandor-superior" aria-hidden="true"></div>
@@ -40,11 +96,11 @@
         <p class="hero-autor">Guión e ilustración: JRojas (@firenin_draw)</p>
 
         <p class="hero-sinopsis">
-          En un mundo donde las corporaciones se encuentran en guerra <strong>Erron Black</strong> 
+          En un mundo donde las corporaciones se encuentran en guerra <strong>Erron Black</strong>
           conocido por todo el mundo como: <strong>Siniestro</strong>, es el líder de la famosa Corporación X.
           Un día, recibe un mensaje de su hermano, a quién no había visto desde hace muchos años, en el que
-          le pidió que rescatase a su último gran invento de manos enemigas. Ese invento es una androide 
-          llamada: <strong>Sasha Black</strong>. Ahora Erron tiene una nueva misión: Proteger a su recién conocida 
+          le pidió que rescatase a su último gran invento de manos enemigas. Ese invento es una androide
+          llamada: <strong>Sasha Black</strong>. Ahora Erron tiene una nueva misión: Proteger a su recién conocida
           sobrina de todo.
         </p>
 
@@ -99,12 +155,12 @@
 
           <div class="edicion-pie">
             <span class="edicion-subtitulo">HISTORIA PRINCIPAL</span>
-            <p>3 capítulos listos para leer gratis desde tu navegador.</p>
+            <p>3 CAPITULOS DISPONIBLES!!</p>
           </div>
         </aside>
 
         <div class="tarjeta-instagram" aria-label="Redes sociales de Siniestro">
-          <span class="codigo-etiqueta">NOVEDADES</span>
+          <span class="codigo-etiqueta">REDES SOCIALES</span>
           <h3>Instagram</h3>
           <p>
             Sígueme en mi Instagram para estar más al tanto de las novedades, adelantos y próximos códigos.
@@ -195,6 +251,16 @@
         </div>
       </div>
 
+      <div id="estadoCargaCapitulo" class="carga-capitulo-box" style="display: none;" aria-live="polite">
+        <div class="carga-capitulo-texto">
+          <span id="textoEstadoCarga">Cargando páginas del capítulo...</span>
+          <strong id="porcentajeEstadoCarga">0%</strong>
+        </div>
+        <div class="carga-barra-fondo">
+          <div id="barraProgresoCapitulo" class="carga-barra-relleno"></div>
+        </div>
+      </div>
+
       <div id="lector-paginas" class="lector-paginas"></div>
 
       <div class="lector-pie">
@@ -210,9 +276,9 @@
         <span class="eyebrow">SOBRE LA OBRA</span>
         <h2>SINIESTRO</h2>
         <p>
-          Proyecto original de manga creado por <strong>Jeander Rojas (@firenin_draw)</strong>.
-          Diseñado para leerse de forma directa y fluida tanto en computadora como en teléfono,
-          con cada código dividido en su propia carpeta y su portada integrada como apertura del capítulo.
+          Comic original escrito e ilustrado por <strong>JRojas (firenin_draw)</strong>. Este es un Comic
+          que actualmente se encuentra en emisión, y la publicación de los capítulos no lleva ritmo específico.
+          Para estar al tanto de <strong>Siniestro</strong> sigan las redes sociales del autor.
         </p>
       </div>
     </section>
@@ -263,6 +329,8 @@
     const btnVolverArriba = document.getElementById("btn-volver-arriba");
     const imgHeroDestacada = document.getElementById("img-hero-destacada");
 
+    let idSesionCargaActual = 0;
+
     function cargarPortadasYDatos() {
       if (imgHeroDestacada && capitulosConfig[1]?.portada) {
         imgHeroDestacada.src = `${capitulosConfig[1].carpeta}/${capitulosConfig[1].portada}`;
@@ -290,6 +358,56 @@
       return String(num).padStart(2, "0");
     }
 
+    function monitorearCargaCapitulo(rutasImagenes) {
+      idSesionCargaActual += 1;
+      const sesionActiva = idSesionCargaActual;
+
+      const caja = document.getElementById("estadoCargaCapitulo");
+      const texto = document.getElementById("textoEstadoCarga");
+      const porcentajeTexto = document.getElementById("porcentajeEstadoCarga");
+      const barra = document.getElementById("barraProgresoCapitulo");
+
+      if (!caja || !texto || !porcentajeTexto || !barra) return;
+
+      if (!Array.isArray(rutasImagenes) || rutasImagenes.length === 0) {
+        caja.style.display = "none";
+        return;
+      }
+
+      const total = rutasImagenes.length;
+      let completadas = 0;
+
+      caja.style.display = "block";
+      caja.classList.remove("listo");
+      barra.style.width = "0%";
+      porcentajeTexto.textContent = "0%";
+      texto.textContent = `Cargando páginas (0/${total})...`;
+
+      const actualizarProgreso = () => {
+        if (sesionActiva !== idSesionCargaActual) return;
+
+        completadas += 1;
+        const porcentaje = Math.round((completadas / total) * 100);
+
+        barra.style.width = `${porcentaje}%`;
+        porcentajeTexto.textContent = `${porcentaje}%`;
+
+        if (completadas < total) {
+          texto.textContent = `Cargando páginas (${completadas}/${total})...`;
+        } else {
+          caja.classList.add("listo");
+          texto.textContent = `Capítulo cargado (${total}/${total} páginas listas)`;
+        }
+      };
+
+      rutasImagenes.forEach((ruta) => {
+        const img = new Image();
+        img.onload = actualizarProgreso;
+        img.onerror = actualizarProgreso;
+        img.src = ruta;
+      });
+    }
+
     function abrirCapitulo(numCap) {
       const cap = capitulosConfig[numCap];
       if (!cap) return;
@@ -299,20 +417,30 @@
       selectorRapido.value = String(numCap);
       lectorPaginas.innerHTML = "";
 
+      const rutasDelCapitulo = [];
+
       if (cap.portada) {
+        const rutaPortada = `${cap.carpeta}/${cap.portada}`;
+        rutasDelCapitulo.push(rutaPortada);
+
         const imgPortadaPagina = document.createElement("img");
-        imgPortadaPagina.src = `${cap.carpeta}/${cap.portada}`;
+        imgPortadaPagina.src = rutaPortada;
         imgPortadaPagina.alt = `${cap.codigo} - Portada`;
         lectorPaginas.appendChild(imgPortadaPagina);
       }
 
       for (let i = 1; i <= cap.totalPaginas; i++) {
+        const rutaPagina = `${cap.carpeta}/${formatearNumero(i)}.${cap.extension}`;
+        rutasDelCapitulo.push(rutaPagina);
+
         const img = document.createElement("img");
-        img.src = `${cap.carpeta}/${formatearNumero(i)}.${cap.extension}`;
+        img.src = rutaPagina;
         img.alt = `${cap.codigo} - Página ${i}`;
         img.loading = "lazy";
         lectorPaginas.appendChild(img);
       }
+
+      monitorearCargaCapitulo(rutasDelCapitulo);
 
       seccionCapitulos.classList.add("oculto");
       lector.classList.remove("oculto");
@@ -320,6 +448,13 @@
     }
 
     function volverACapitulos() {
+      idSesionCargaActual += 1;
+      const caja = document.getElementById("estadoCargaCapitulo");
+      if (caja) {
+        caja.style.display = "none";
+        caja.classList.remove("listo");
+      }
+
       lector.classList.add("oculto");
       seccionCapitulos.classList.remove("oculto");
       lectorPaginas.innerHTML = "";
